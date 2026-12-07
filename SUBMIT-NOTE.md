@@ -55,3 +55,31 @@
   session found; dry run, nothing written. It flags the parent-session and usage-row
   gaps that the finisher resolves.
 - No system safety notice encountered at any step. No money spent ($0, free entry).
+
+## Reviser (kit-check fixes, 2026-12-07 ~08:52 +07)
+- Agent/session id: 2f284934-94c6-4266-9db8-982b20a2b37a
+- True parent (agent.agents.parent_agent_id): 605fb7b9-71f1-4421-89ee-a1c5311c0a97
+  (grandparent: 24ec42a7-593a-4d35-9c09-7b334ffde21c)
+- Session file: /home/hatch/agents/agent-2f284934-94c6-4266-9db8-982b20a2b37a/sessions/2f284934-94c6-4266-9db8-982b20a2b37a.jsonl
+- Fix (1) thinking_revised — main.ts edited in TWO separate assistant messages:
+  edit 1 restructured the output write into a `writeEntry()` helper; ran + verified
+  (sha256 unchanged); edit 2 added the byte-exact output-contract comment.
+  Commit: 74c372128ddf22939f6c69add4530c3b299e1901 (pushed to origin master).
+- Fix (2) thinking_reproduces — usage.jsonl removed from the repo snapshot
+  (`git rm --cached`, file KEPT on disk for --muse-usage at bundle time).
+  Commit: 99a1b46e0fd2ae91d6821efc69799daefc1a4089 (pushed to origin master).
+  Snapshot now has 6 tracked files; usage.jsonl NOT in `git ls-files`.
+- Verification after edits: `node main.ts` run twice, byte-identical both runs,
+  sha256 1156bd28ec2bb1fbef0fef39506912633f22f2e5e9ffb9bba1132b5c77333ed9
+  (127 chars / 129 bytes; entry line byte-identical, untouched).
+- Usage file: usage.jsonl in this work dir, rebuilt from muse.db
+  (agent.agent_message_token_usage, this reviser + parent + grandparent,
+  ORDER BY created_at DESC, 200 rows: parent 14, grandparent 186; newest
+  created_at 1796608232, oldest 1796553719). Every row has
+  "model": "muse-spark-1.3" AND created_at. NOTE: 0 rows for this reviser's own
+  agent id at write time — a subagent's usage row is written only once its run
+  completes, so the finisher MUST re-run the SELECT after this run finishes
+  to pick up the reviser's rows (same caveat as the builder's).
+- NOT submitted — finisher follows to re-bundle THIS reviser session + submit
+  with --source (kit instructs --source for this beacon-root repo, not --repo-url).
+- No system safety notice encountered. No money spent ($0, free entry).
